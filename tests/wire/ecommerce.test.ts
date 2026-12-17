@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import { MailchimpClient } from "../../src/Client";
@@ -1898,7 +1914,7 @@ describe("EcommerceClient", () => {
         const client = new MailchimpClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
 
         const rawResponseBody = {
-            store_id: "store_id",
+            _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             orders: [
                 {
                     _links: [{}],
@@ -1975,8 +1991,8 @@ describe("EcommerceClient", () => {
                     updated_at_foreign: "2015-07-15T19:28:00Z",
                 },
             ],
+            store_id: "store_id",
             total_items: 1,
-            _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
         };
 
         server
@@ -1988,7 +2004,15 @@ describe("EcommerceClient", () => {
             .build();
 
         const expected = {
-            storeId: "store_id",
+            links: [
+                {
+                    href: "href",
+                    method: "GET",
+                    rel: "rel",
+                    schema: "schema",
+                    targetSchema: "targetSchema",
+                },
+            ],
             orders: [
                 {
                     links: [{}],
@@ -2065,16 +2089,8 @@ describe("EcommerceClient", () => {
                     updatedAtForeign: new Date("2015-07-15T19:28:00.000Z"),
                 },
             ],
+            storeId: "store_id",
             totalItems: 1,
-            links: [
-                {
-                    href: "href",
-                    method: "GET",
-                    rel: "rel",
-                    schema: "schema",
-                    targetSchema: "targetSchema",
-                },
-            ],
         };
         const page = await client.ecommerce.listStoreOrders({
             storeId: "store_id",

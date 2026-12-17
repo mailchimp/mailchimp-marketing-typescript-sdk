@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import { MailchimpClient } from "../../src/Client";
@@ -84,7 +100,7 @@ describe("SmsCampaignsClient", () => {
     test("create", async () => {
         const server = mockServerPool.createServer();
         const client = new MailchimpClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name" };
+        const rawRequestBody = { name: "name", list_id: 1 };
         const rawResponseBody = {
             id: "id",
             web_id: "web_id",
@@ -101,6 +117,7 @@ describe("SmsCampaignsClient", () => {
             folder_id: "folder_id",
             segments: [1],
             excluded_segments: [1],
+            campaign_segments: { inclusions: [{}], exclusions: [{}] },
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
         };
 
@@ -115,6 +132,7 @@ describe("SmsCampaignsClient", () => {
 
         const response = await client.smsCampaigns.create({
             name: "name",
+            listId: 1,
         });
         expect(response).toEqual({
             id: "id",
@@ -132,6 +150,10 @@ describe("SmsCampaignsClient", () => {
             folderId: "folder_id",
             segments: [1],
             excludedSegments: [1],
+            campaignSegments: {
+                inclusions: [{}],
+                exclusions: [{}],
+            },
             links: [
                 {
                     href: "href",
@@ -164,6 +186,7 @@ describe("SmsCampaignsClient", () => {
             folder_id: "folder_id",
             segments: [1],
             excluded_segments: [1],
+            campaign_segments: { inclusions: [{}], exclusions: [{}] },
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
         };
 
@@ -194,6 +217,10 @@ describe("SmsCampaignsClient", () => {
             folderId: "folder_id",
             segments: [1],
             excludedSegments: [1],
+            campaignSegments: {
+                inclusions: [{}],
+                exclusions: [{}],
+            },
             links: [
                 {
                     href: "href",
@@ -238,6 +265,7 @@ describe("SmsCampaignsClient", () => {
             folder_id: "folder_id",
             segments: [1],
             excluded_segments: [1],
+            campaign_segments: { inclusions: [{}], exclusions: [{}] },
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
         };
 
@@ -269,6 +297,10 @@ describe("SmsCampaignsClient", () => {
             folderId: "folder_id",
             segments: [1],
             excludedSegments: [1],
+            campaignSegments: {
+                inclusions: [{}],
+                exclusions: [{}],
+            },
             links: [
                 {
                     href: "href",

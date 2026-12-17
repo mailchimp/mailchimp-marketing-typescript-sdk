@@ -597,6 +597,72 @@ await client.audiences.getAudienceContact({
 </dl>
 </details>
 
+<details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client/Client.ts">deleteAudienceContact</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a contact from the specified audience. This action is permanent and cannot be undone. Before calling this endpoint, you are responsible for exporting any contact or audience data you may need to retain. A successful request returns 204 No Content with an empty body. This endpoint removes the contact from the audience but is not designed to address data subject erasure requests, and the contact can be added or imported again later. If you need to permanently delete a contact's personal data and prevent the contact from being re-imported, use Delete list member (POST /3.0/lists/{list_id}/members/{subscriber_hash}/actions/delete-permanent).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.audiences.deleteAudienceContact({
+    audienceId: "audience_id",
+    contactId: "contact_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.DeleteAudienceContactRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AudiencesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.audiences.<a href="/src/api/resources/audiences/client/Client.ts">patchAudienceContact</a>({ ...params }) -> Mailchimp.AudiencesContact</code></summary>
 <dl>
 <dd>
@@ -784,6 +850,613 @@ await client.audiences.postAudiencesContactsActionsForget({
 <dd>
 
 **requestOptions:** `AudiencesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Segments
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">getSegmentList</a>({ ...params }) -> Mailchimp.GetSegmentListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the segments of a list. The response contains only metadata. It includes advanced segments and read-only segments that other Mailchimp tools made, for example Google Analytics segments and segments from the AI segment builder. The `read_only` property of each segment shows if you can update it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.getSegmentList({
+    listId: "list_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.GetSegmentListRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">createSegment</a>({ ...params }) -> Mailchimp.CreateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create an advanced segment from a segment definition. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.createSegment({
+    definition: {
+        conditions: [{
+                "field": "merge0",
+                "op": "contains",
+                "value": [
+                    "yahoo.com"
+                ]
+            }],
+        contacts: {
+            email: {
+                marketing: [{
+                        sendable: true
+                    }]
+            }
+        },
+        match: "all",
+        schemaVersion: 2
+    },
+    listId: "a1b2c3d4e5",
+    name: "Example Segment"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.CreateSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">getSegment</a>({ ...params }) -> Mailchimp.GetSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the metadata of a segment. If the segment is not read-only, the response also contains its definition. Read-only segments do not have a definition.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.getSegment({
+    segmentId: "segment_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.GetSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">deleteSegment</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete an advanced segment. You cannot delete a read-only segment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.deleteSegment({
+    segmentId: "segment_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.DeleteSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">updateSegment</a>({ ...params }) -> Mailchimp.UpdateSegmentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the name, the definition, or both of an advanced segment. You cannot update a read-only segment. The account's plan must include advanced segmentation. If it does not, the API returns a 403 error. You cannot change `list_id` or `read_only`. If a request includes one of them, the API returns a 400 error.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.updateSegment({
+    segmentId: "segment_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.UpdateSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">createSegmentSnapshot</a>({ ...params }) -> Mailchimp.CreateSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a snapshot of the members of a segment. The API makes the snapshot in the background. Use Get Segment Snapshot to see its status. To snapshot an advanced segment, the account's plan must include advanced segmentation. If it does not, the API returns a 403 error. Other types of segment do not need advanced segmentation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.createSegmentSnapshot({
+    segmentId: "segment_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.CreateSegmentSnapshotRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">getSegmentSnapshot</a>({ ...params }) -> Mailchimp.GetSegmentSnapshotResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the status of a segment snapshot.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.getSegmentSnapshot({
+    segmentId: "segment_id",
+    snapshotId: "snapshot_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.GetSegmentSnapshotRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">getSegmentSnapshotContactIdList</a>({ ...params }) -> Mailchimp.GetSegmentSnapshotContactIdListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the contact IDs of the members in a segment snapshot, one page at a time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.getSegmentSnapshotContactIdList({
+    segmentId: "segment_id",
+    snapshotId: "snapshot_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.GetSegmentSnapshotContactIdListRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.segments.<a href="/src/api/resources/segments/client/Client.ts">getSegmentCount</a>({ ...params }) -> Mailchimp.GetSegmentCountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the current number of members in a segment. If there is no recent count, the API calculates a new count. The request waits until the count is complete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.segments.getSegmentCount({
+    segmentId: "segment_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.GetSegmentCountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SegmentsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -4528,7 +5201,7 @@ await client.campaigns.listSendChecklist({
 </dl>
 </details>
 
-## ConnectedSites
+## connected-sites
 <details><summary><code>client.connectedSites.<a href="/src/api/resources/connectedSites/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Mailchimp.ConnectedSite, Mailchimp.ListConnectedSitesResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -4800,6 +5473,72 @@ await client.connectedSites.delete({
 </dl>
 </details>
 
+<details><summary><code>client.connectedSites.<a href="/src/api/resources/connectedSites/client/Client.ts">patchConnectedSitesId</a>({ ...params }) -> Mailchimp.ConnectedSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connectedSites.patchConnectedSitesId({
+    connectedSiteId: "connected_site_id",
+    listId: "1a2df69511"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.PatchConnectedSitesIdRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectedSitesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.connectedSites.<a href="/src/api/resources/connectedSites/client/Client.ts">createActionVerifyScriptInstallation</a>({ ...params }) -> void</code></summary>
 <dl>
 <dd>
@@ -4846,6 +5585,136 @@ await client.connectedSites.createActionVerifyScriptInstallation({
 <dd>
 
 **request:** `Mailchimp.CreateActionVerifyScriptInstallationConnectedSitesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectedSitesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.<a href="/src/api/resources/connectedSites/client/Client.ts">postConnectedSitesIdActionsEnablePixel</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connectedSites.postConnectedSitesIdActionsEnablePixel({
+    connectedSiteId: "connected_site_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.PostConnectedSitesIdActionsEnablePixelRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConnectedSitesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connectedSites.<a href="/src/api/resources/connectedSites/client/Client.ts">postConnectedSitesIdActionsDisablePixel</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Disable the Mailchimp tracking pixel for a connected site.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.connectedSites.postConnectedSitesIdActionsDisablePixel({
+    connectedSiteId: "connected_site_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Mailchimp.PostConnectedSitesIdActionsDisablePixelRequest` 
     
 </dd>
 </dl>
@@ -13404,7 +14273,8 @@ Add a new note for a specific subscriber.
 ```typescript
 await client.lists.createMemberNote({
     listId: "list_id",
-    subscriberHash: "subscriber_hash"
+    subscriberHash: "subscriber_hash",
+    note: "note"
 });
 
 ```
@@ -18553,7 +19423,8 @@ Create a new SMS campaign.
 
 ```typescript
 await client.smsCampaigns.create({
-    name: "name"
+    name: "name",
+    listId: 1
 });
 
 ```

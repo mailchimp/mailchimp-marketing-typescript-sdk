@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -145,8 +161,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.lists ?? []).length > 0,
             getItems: (response) => response?.lists ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -287,7 +310,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -370,7 +393,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -455,7 +478,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -518,7 +541,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -602,7 +625,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/abuse-reports`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/abuse-reports`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -654,8 +677,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.abuseReports ?? []).length > 0,
             getItems: (response) => response?.abuseReports ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -704,7 +734,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/abuse-reports/${core.url.encodePathParam(reportId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/abuse-reports/${core.url.encodePathParam(reportId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -790,7 +820,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/activity`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/activity`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -842,8 +872,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.activity ?? []).length > 0,
             getItems: (response) => response?.activity ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -889,7 +926,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/clients`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/clients`,
             ),
             method: "GET",
             headers: _headers,
@@ -984,7 +1021,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/growth-history`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/growth-history`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1036,8 +1073,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.history ?? []).length > 0,
             getItems: (response) => response?.history ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1084,7 +1128,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/growth-history/${core.url.encodePathParam(month)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/growth-history/${core.url.encodePathParam(month, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1185,7 +1229,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1237,8 +1281,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.categories ?? []).length > 0,
             getItems: (response) => response?.categories ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1282,7 +1333,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories`,
             ),
             method: "POST",
             headers: _headers,
@@ -1373,7 +1424,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1457,7 +1508,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1526,7 +1577,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -1616,7 +1667,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}/interests`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}/interests`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1668,8 +1719,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.interests ?? []).length > 0,
             getItems: (response) => response?.interests ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1713,7 +1771,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}/interests`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}/interests`,
             ),
             method: "POST",
             headers: _headers,
@@ -1805,7 +1863,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}/interests/${core.url.encodePathParam(interestId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}/interests/${core.url.encodePathParam(interestId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1890,7 +1948,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}/interests/${core.url.encodePathParam(interestId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}/interests/${core.url.encodePathParam(interestId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1960,7 +2018,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/interest-categories/${core.url.encodePathParam(interestCategoryId)}/interests/${core.url.encodePathParam(interestId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/interest-categories/${core.url.encodePathParam(interestCategoryId, errors.MailchimpError)}/interests/${core.url.encodePathParam(interestId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -2050,7 +2108,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/locations`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/locations`,
             ),
             method: "GET",
             headers: _headers,
@@ -2196,7 +2254,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/members`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2248,8 +2306,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.members ?? []).length > 0,
             getItems: (response) => response?.members ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -2296,7 +2361,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members`,
             ),
             method: "POST",
             headers: _headers,
@@ -2386,7 +2451,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -2474,7 +2539,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -2565,7 +2630,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -2637,7 +2702,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -2728,7 +2793,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/actions/delete-permanent`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/actions/delete-permanent`,
             ),
             method: "POST",
             headers: _headers,
@@ -2814,7 +2879,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/activity`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/activity`,
             ),
             method: "GET",
             headers: _headers,
@@ -2915,7 +2980,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/activity-feed`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/activity-feed`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2968,8 +3033,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.activity ?? []).length > 0,
             getItems: (response) => response?.activity ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3015,7 +3087,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/events`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/events`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3070,8 +3142,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.events ?? []).length > 0,
             getItems: (response) => response?.events ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3115,7 +3194,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/events`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/events`,
             ),
             method: "POST",
             headers: _headers,
@@ -3197,7 +3276,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/goals`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/goals`,
             ),
             method: "GET",
             headers: _headers,
@@ -3298,7 +3377,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/notes`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/notes`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3350,8 +3429,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.notes ?? []).length > 0,
             getItems: (response) => response?.notes ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3368,7 +3454,8 @@ export class ListsClient {
      * @example
      *     await client.lists.createMemberNote({
      *         listId: "list_id",
-     *         subscriberHash: "subscriber_hash"
+     *         subscriberHash: "subscriber_hash",
+     *         note: "note"
      *     })
      */
     public createMemberNote(
@@ -3394,7 +3481,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/notes`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/notes`,
             ),
             method: "POST",
             headers: _headers,
@@ -3486,7 +3573,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/notes/${core.url.encodePathParam(noteId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/notes/${core.url.encodePathParam(noteId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -3571,7 +3658,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/notes/${core.url.encodePathParam(noteId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/notes/${core.url.encodePathParam(noteId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -3641,7 +3728,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/notes/${core.url.encodePathParam(noteId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/notes/${core.url.encodePathParam(noteId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -3731,7 +3818,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/tags`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/tags`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3783,8 +3870,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.tags ?? []).length > 0,
             getItems: (response) => response?.tags ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3831,7 +3925,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/members/${core.url.encodePathParam(subscriberHash)}/tags`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}/tags`,
             ),
             method: "POST",
             headers: _headers,
@@ -3913,7 +4007,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/merge-fields`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/merge-fields`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3965,8 +4059,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.mergeFields ?? []).length > 0,
             getItems: (response) => response?.mergeFields ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -4010,7 +4111,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/merge-fields`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/merge-fields`,
             ),
             method: "POST",
             headers: _headers,
@@ -4101,7 +4202,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/merge-fields/${core.url.encodePathParam(mergeId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/merge-fields/${core.url.encodePathParam(mergeId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -4185,7 +4286,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/merge-fields/${core.url.encodePathParam(mergeId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/merge-fields/${core.url.encodePathParam(mergeId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -4254,7 +4355,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/merge-fields/${core.url.encodePathParam(mergeId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/merge-fields/${core.url.encodePathParam(mergeId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -4373,7 +4474,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/segments`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -4425,8 +4526,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.segments ?? []).length > 0,
             getItems: (response) => response?.segments ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -4469,7 +4577,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments`,
             ),
             method: "POST",
             headers: _headers,
@@ -4564,7 +4672,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -4648,7 +4756,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -4735,7 +4843,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -4804,7 +4912,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -4907,7 +5015,7 @@ export class ListsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}/members`,
+                        `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}/members`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -4959,8 +5067,15 @@ export class ListsClient {
             hasNextPage: (response) => (response?.members ?? []).length > 0,
             getItems: (response) => response?.members ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -5004,7 +5119,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}/members`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}/members`,
             ),
             method: "POST",
             headers: _headers,
@@ -5092,7 +5207,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/segments/${core.url.encodePathParam(segmentId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/segments/${core.url.encodePathParam(segmentId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -5160,7 +5275,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/signup-forms`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/signup-forms`,
             ),
             method: "GET",
             headers: _headers,
@@ -5237,7 +5352,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/signup-forms`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/signup-forms`,
             ),
             method: "POST",
             headers: _headers,
@@ -5323,7 +5438,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/surveys`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/surveys`,
             ),
             method: "GET",
             headers: _headers,
@@ -5386,7 +5501,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/surveys`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/surveys`,
             ),
             method: "POST",
             headers: _headers,
@@ -5459,7 +5574,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/surveys/${core.url.encodePathParam(surveyId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/surveys/${core.url.encodePathParam(surveyId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -5528,7 +5643,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/surveys/${core.url.encodePathParam(surveyId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/surveys/${core.url.encodePathParam(surveyId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -5597,7 +5712,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/surveys/${core.url.encodePathParam(surveyId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/surveys/${core.url.encodePathParam(surveyId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -5675,7 +5790,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listIdPathParam)}/surveys/${core.url.encodePathParam(surveyId)}/actions/replicate`,
+                `3.0/lists/${core.url.encodePathParam(listIdPathParam, errors.MailchimpError)}/surveys/${core.url.encodePathParam(surveyId, errors.MailchimpError)}/actions/replicate`,
             ),
             method: "POST",
             headers: _headers,
@@ -5755,7 +5870,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/tag-search`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/tag-search`,
             ),
             method: "GET",
             headers: _headers,
@@ -5836,7 +5951,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/webhooks`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/webhooks`,
             ),
             method: "GET",
             headers: _headers,
@@ -5909,7 +6024,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/webhooks`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/webhooks`,
             ),
             method: "POST",
             headers: _headers,
@@ -5993,7 +6108,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/webhooks/${core.url.encodePathParam(webhookId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/webhooks/${core.url.encodePathParam(webhookId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -6071,7 +6186,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/webhooks/${core.url.encodePathParam(webhookId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/webhooks/${core.url.encodePathParam(webhookId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -6141,7 +6256,7 @@ export class ListsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/lists/${core.url.encodePathParam(listId)}/webhooks/${core.url.encodePathParam(webhookId)}`,
+                `3.0/lists/${core.url.encodePathParam(listId, errors.MailchimpError)}/webhooks/${core.url.encodePathParam(webhookId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,

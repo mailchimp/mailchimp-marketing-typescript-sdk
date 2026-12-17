@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 export * from "./AbTestingOptions.js";
 export * from "./AbTestingOptionsPickWinner.js";
 export * from "./AbTestingOptionsSplitTest.js";
@@ -102,6 +118,9 @@ export * from "./CampaignRecipients.js";
 export * from "./CampaignRecipientsSegmentOpts.js";
 export * from "./CampaignRecipientsSegmentOptsMatch.js";
 export * from "./CampaignRecipientsSegmentOptsSavedSegmentId.js";
+export * from "./CampaignRecipientsSegments.js";
+export * from "./CampaignRecipientsSegmentsExcludedItem.js";
+export * from "./CampaignRecipientsSegmentsTargetsItem.js";
 export * from "./CampaignReport.js";
 export * from "./CampaignReportAbSplit.js";
 export * from "./CampaignReportAbSplitA.js";
@@ -141,6 +160,9 @@ export * from "./CampaignsRecipients.js";
 export * from "./CampaignsRecipientsSegmentOpts.js";
 export * from "./CampaignsRecipientsSegmentOptsMatch.js";
 export * from "./CampaignsRecipientsSegmentOptsSavedSegmentId.js";
+export * from "./CampaignsRecipientsSegments.js";
+export * from "./CampaignsRecipientsSegmentsExcludedItem.js";
+export * from "./CampaignsRecipientsSegmentsTargetsItem.js";
 export * from "./CampaignsReportSummary.js";
 export * from "./CampaignsReportSummaryEcommerce.js";
 export * from "./CampaignsResendShortcutEligibility.js";
@@ -188,6 +210,7 @@ export * from "./ConnectedSite.js";
 export * from "./ConnectedSiteLinksItem.js";
 export * from "./ConnectedSiteLinksItemMethod.js";
 export * from "./ConnectedSiteSiteScript.js";
+export * from "./ContentTooLargeErrorBody.js";
 export * from "./Conversation.js";
 export * from "./ConversationLastMessage.js";
 export * from "./ConversationLinksItem.js";
@@ -271,6 +294,9 @@ export * from "./FacebookAdRecipients.js";
 export * from "./FacebookAdRecipientsSegmentOpts.js";
 export * from "./FacebookAdRecipientsSegmentOptsMatch.js";
 export * from "./FacebookAdRecipientsSegmentOptsSavedSegmentId.js";
+export * from "./FacebookAdRecipientsSegments.js";
+export * from "./FacebookAdRecipientsSegmentsExcludedItem.js";
+export * from "./FacebookAdRecipientsSegmentsTargetsItem.js";
 export * from "./FacebookAdReportSummary.js";
 export * from "./FacebookAdReportSummaryEcommerce.js";
 export * from "./FacebookAdStatus.js";
@@ -406,6 +432,26 @@ export * from "./ReportingFacebookAdReportSummaryAverageOrderAmount.js";
 export * from "./ReportingFacebookAdReportSummaryCostPerClick.js";
 export * from "./ReportingFacebookAdReportSummaryEcommerce.js";
 export * from "./ReportingFacebookAdReportSummaryExtendedAt.js";
+export * from "./SegmentDefinition.js";
+export * from "./SegmentDefinitionContacts.js";
+export * from "./SegmentDefinitionContactsEmail.js";
+export * from "./SegmentDefinitionContactsEmailMarketingItem.js";
+export * from "./SegmentDefinitionContactsEmailMarketingItemConsent.js";
+export * from "./SegmentDefinitionContactsEmailMarketingItemReason.js";
+export * from "./SegmentDefinitionContactsEmailTransactionalItem.js";
+export * from "./SegmentDefinitionContactsSms.js";
+export * from "./SegmentDefinitionContactsSmsMarketingItem.js";
+export * from "./SegmentDefinitionContactsSmsMarketingItemConsent.js";
+export * from "./SegmentDefinitionContactsSmsMarketingItemReason.js";
+export * from "./SegmentDefinitionContactsSmsTransactionalItem.js";
+export * from "./SegmentDefinitionContactsWhatsapp.js";
+export * from "./SegmentDefinitionContactsWhatsappMarketingItem.js";
+export * from "./SegmentDefinitionContactsWhatsappMarketingItemConsent.js";
+export * from "./SegmentDefinitionContactsWhatsappMarketingItemReason.js";
+export * from "./SegmentDefinitionContactsWhatsappTransactionalItem.js";
+export * from "./SegmentDefinitionLocation.js";
+export * from "./SegmentDefinitionMatch.js";
+export * from "./SegmentDefinitionValueOp.js";
 export * from "./SegmentType.js";
 export * from "./SegmentTypeItem.js";
 export * from "./SegmentTypeItemAddressMerge.js";
@@ -555,6 +601,9 @@ export * from "./SignupFormStylesItem.js";
 export * from "./SignupFormStylesItemOptionsItem.js";
 export * from "./SignupFormStylesItemSelector.js";
 export * from "./SmsCampaign.js";
+export * from "./SmsCampaignCampaignSegments.js";
+export * from "./SmsCampaignCampaignSegmentsExclusionsItem.js";
+export * from "./SmsCampaignCampaignSegmentsInclusionsItem.js";
 export * from "./SmsCampaignContent.js";
 export * from "./SmsCampaignContentLinksItem.js";
 export * from "./SmsCampaignContentLinksItemMethod.js";

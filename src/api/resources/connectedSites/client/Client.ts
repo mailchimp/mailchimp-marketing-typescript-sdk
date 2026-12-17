@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -17,6 +33,9 @@ export declare namespace ConnectedSitesClient {
     export interface RequestOptions extends BaseRequestOptions {}
 }
 
+/**
+ * Sites connected to the account for tracking and ecommerce.
+ */
 export class ConnectedSitesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ConnectedSitesClient.Options>;
 
@@ -109,8 +128,15 @@ export class ConnectedSitesClient {
             hasNextPage: (response) => (response?.sites ?? []).length > 0,
             getItems: (response) => response?.sites ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -237,7 +263,7 @@ export class ConnectedSitesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId)}`,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -320,7 +346,7 @@ export class ConnectedSitesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId)}`,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -347,6 +373,93 @@ export class ConnectedSitesClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
+            "/3.0/connected-sites/{connected_site_id}",
+        );
+    }
+
+    /**
+     * Update a connected site. Only `list_id` can be updated. If the Mailchimp tracking pixel is enabled, its settings are refreshed to use the new list. If that refresh fails, the `list_id` change is kept and an error is returned; retrying the request is safe.
+     *
+     * @param {Mailchimp.PatchConnectedSitesIdRequest} request
+     * @param {ConnectedSitesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.MailchimpError}
+     * @throws {@link errors.MailchimpTimeoutError}
+     *
+     * @example
+     *     await client.connectedSites.patchConnectedSitesId({
+     *         connectedSiteId: "connected_site_id",
+     *         listId: "1a2df69511"
+     *     })
+     */
+    public patchConnectedSitesId(
+        request: Mailchimp.PatchConnectedSitesIdRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): core.HttpResponsePromise<Mailchimp.ConnectedSite> {
+        return core.HttpResponsePromise.fromPromise(this.__patchConnectedSitesId(request, requestOptions));
+    }
+
+    private async __patchConnectedSitesId(
+        request: Mailchimp.PatchConnectedSitesIdRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Mailchimp.ConnectedSite>> {
+        const { connectedSiteId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MailchimpEnvironment.Default,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(
+                serializers.PatchConnectedSitesIdRequest.jsonOrThrow(_body, {
+                    unrecognizedObjectKeys: "strip",
+                    omitUndefined: true,
+                }),
+                requestOptions?.additionalBodyParameters,
+            ),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: serializers.ConnectedSite.parseOrThrow(_response.body, {
+                    unrecognizedObjectKeys: "passthrough",
+                    allowUnrecognizedUnionMembers: true,
+                    allowUnrecognizedEnumValues: true,
+                    skipValidation: true,
+                    breadcrumbsPrefix: ["response"],
+                }),
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.MailchimpError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
             "/3.0/connected-sites/{connected_site_id}",
         );
     }
@@ -390,7 +503,7 @@ export class ConnectedSitesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId)}/actions/verify-script-installation`,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}/actions/verify-script-installation`,
             ),
             method: "POST",
             headers: _headers,
@@ -418,6 +531,146 @@ export class ConnectedSitesClient {
             _response.rawResponse,
             "POST",
             "/3.0/connected-sites/{connected_site_id}/actions/verify-script-installation",
+        );
+    }
+
+    /**
+     * Enable the Mailchimp tracking pixel for a connected site. The connected site should have an associated list (`list_id`, set when creating or updating the connected site); enabling may fail with a 400 error if no list is associated.
+     *
+     * @param {Mailchimp.PostConnectedSitesIdActionsEnablePixelRequest} request
+     * @param {ConnectedSitesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.MailchimpError}
+     * @throws {@link errors.MailchimpTimeoutError}
+     *
+     * @example
+     *     await client.connectedSites.postConnectedSitesIdActionsEnablePixel({
+     *         connectedSiteId: "connected_site_id"
+     *     })
+     */
+    public postConnectedSitesIdActionsEnablePixel(
+        request: Mailchimp.PostConnectedSitesIdActionsEnablePixelRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(
+            this.__postConnectedSitesIdActionsEnablePixel(request, requestOptions),
+        );
+    }
+
+    private async __postConnectedSitesIdActionsEnablePixel(
+        request: Mailchimp.PostConnectedSitesIdActionsEnablePixelRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const { connectedSiteId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MailchimpEnvironment.Default,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}/actions/enable-pixel`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.MailchimpError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/3.0/connected-sites/{connected_site_id}/actions/enable-pixel",
+        );
+    }
+
+    /**
+     * Disable the Mailchimp tracking pixel for a connected site.
+     *
+     * @param {Mailchimp.PostConnectedSitesIdActionsDisablePixelRequest} request
+     * @param {ConnectedSitesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.MailchimpError}
+     * @throws {@link errors.MailchimpTimeoutError}
+     *
+     * @example
+     *     await client.connectedSites.postConnectedSitesIdActionsDisablePixel({
+     *         connectedSiteId: "connected_site_id"
+     *     })
+     */
+    public postConnectedSitesIdActionsDisablePixel(
+        request: Mailchimp.PostConnectedSitesIdActionsDisablePixelRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(
+            this.__postConnectedSitesIdActionsDisablePixel(request, requestOptions),
+        );
+    }
+
+    private async __postConnectedSitesIdActionsDisablePixel(
+        request: Mailchimp.PostConnectedSitesIdActionsDisablePixelRequest,
+        requestOptions?: ConnectedSitesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const { connectedSiteId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.MailchimpEnvironment.Default,
+                `3.0/connected-sites/${core.url.encodePathParam(connectedSiteId, errors.MailchimpError)}/actions/disable-pixel`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.MailchimpError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/3.0/connected-sites/{connected_site_id}/actions/disable-pixel",
         );
     }
 }

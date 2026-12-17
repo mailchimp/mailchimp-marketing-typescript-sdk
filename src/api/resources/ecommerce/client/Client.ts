@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -183,8 +199,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.orders ?? []).length > 0,
             getItems: (response) => response?.orders ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -274,8 +297,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.stores ?? []).length > 0,
             getItems: (response) => response?.stores ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -404,7 +434,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -487,7 +517,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -555,7 +585,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -644,7 +674,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -696,8 +726,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.carts ?? []).length > 0,
             getItems: (response) => response?.carts ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -752,7 +789,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts`,
             ),
             method: "POST",
             headers: _headers,
@@ -843,7 +880,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -927,7 +964,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -996,7 +1033,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -1086,7 +1123,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}/lines`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}/lines`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1138,8 +1175,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.lines ?? []).length > 0,
             getItems: (response) => response?.lines ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1187,7 +1231,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}/lines`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}/lines`,
             ),
             method: "POST",
             headers: _headers,
@@ -1279,7 +1323,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1364,7 +1408,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1434,7 +1478,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/carts/${core.url.encodePathParam(cartId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/carts/${core.url.encodePathParam(cartId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -1524,7 +1568,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1576,8 +1620,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.customers ?? []).length > 0,
             getItems: (response) => response?.customers ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1621,7 +1672,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers`,
             ),
             method: "POST",
             headers: _headers,
@@ -1712,7 +1763,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers/${core.url.encodePathParam(customerId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers/${core.url.encodePathParam(customerId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1796,7 +1847,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers/${core.url.encodePathParam(customerId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers/${core.url.encodePathParam(customerId, errors.MailchimpError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -1883,7 +1934,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers/${core.url.encodePathParam(customerId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers/${core.url.encodePathParam(customerId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1953,7 +2004,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/customers/${core.url.encodePathParam(customerId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/customers/${core.url.encodePathParam(customerId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -2056,7 +2107,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2108,8 +2159,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.orders ?? []).length > 0,
             getItems: (response) => response?.orders ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -2164,7 +2222,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders`,
             ),
             method: "POST",
             headers: _headers,
@@ -2255,7 +2313,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -2339,7 +2397,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -2408,7 +2466,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -2498,7 +2556,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}/lines`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}/lines`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2550,8 +2608,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.lines ?? []).length > 0,
             getItems: (response) => response?.lines ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -2599,7 +2664,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}/lines`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}/lines`,
             ),
             method: "POST",
             headers: _headers,
@@ -2691,7 +2756,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -2776,7 +2841,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -2846,7 +2911,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/orders/${core.url.encodePathParam(orderId)}/lines/${core.url.encodePathParam(lineId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/orders/${core.url.encodePathParam(orderId, errors.MailchimpError)}/lines/${core.url.encodePathParam(lineId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -2935,7 +3000,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2987,8 +3052,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.products ?? []).length > 0,
             getItems: (response) => response?.products ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3038,7 +3110,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products`,
             ),
             method: "POST",
             headers: _headers,
@@ -3129,7 +3201,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -3214,7 +3286,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -3301,7 +3373,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -3370,7 +3442,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -3465,7 +3537,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/images`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/images`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3520,8 +3592,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.images ?? []).length > 0,
             getItems: (response) => response?.images ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -3566,7 +3645,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/images`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/images`,
             ),
             method: "POST",
             headers: _headers,
@@ -3658,7 +3737,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/images/${core.url.encodePathParam(imageId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/images/${core.url.encodePathParam(imageId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -3743,7 +3822,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/images/${core.url.encodePathParam(imageId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/images/${core.url.encodePathParam(imageId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -3813,7 +3892,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/images/${core.url.encodePathParam(imageId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/images/${core.url.encodePathParam(imageId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -3903,7 +3982,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -3955,8 +4034,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.variants ?? []).length > 0,
             getItems: (response) => response?.variants ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -4001,7 +4087,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants`,
             ),
             method: "POST",
             headers: _headers,
@@ -4093,7 +4179,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants/${core.url.encodePathParam(variantId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants/${core.url.encodePathParam(variantId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -4178,7 +4264,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants/${core.url.encodePathParam(variantId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants/${core.url.encodePathParam(variantId, errors.MailchimpError)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -4266,7 +4352,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants/${core.url.encodePathParam(variantId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants/${core.url.encodePathParam(variantId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -4336,7 +4422,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/products/${core.url.encodePathParam(productId)}/variants/${core.url.encodePathParam(variantId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/products/${core.url.encodePathParam(productId, errors.MailchimpError)}/variants/${core.url.encodePathParam(variantId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -4425,7 +4511,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -4477,8 +4563,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.promoRules ?? []).length > 0,
             getItems: (response) => response?.promoRules ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -4525,7 +4618,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules`,
             ),
             method: "POST",
             headers: _headers,
@@ -4616,7 +4709,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -4700,7 +4793,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -4769,7 +4862,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -4859,7 +4952,7 @@ export class EcommerceClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}/promo-codes`,
+                        `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}/promo-codes`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -4911,8 +5004,15 @@ export class EcommerceClient {
             hasNextPage: (response) => (response?.promoCodes ?? []).length > 0,
             getItems: (response) => response?.promoCodes ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -4958,7 +5058,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}/promo-codes`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}/promo-codes`,
             ),
             method: "POST",
             headers: _headers,
@@ -5050,7 +5150,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}/promo-codes/${core.url.encodePathParam(promoCodeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}/promo-codes/${core.url.encodePathParam(promoCodeId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -5135,7 +5235,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}/promo-codes/${core.url.encodePathParam(promoCodeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}/promo-codes/${core.url.encodePathParam(promoCodeId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -5205,7 +5305,7 @@ export class EcommerceClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId)}/promo-rules/${core.url.encodePathParam(promoRuleId)}/promo-codes/${core.url.encodePathParam(promoCodeId)}`,
+                `3.0/ecommerce/stores/${core.url.encodePathParam(storeId, errors.MailchimpError)}/promo-rules/${core.url.encodePathParam(promoRuleId, errors.MailchimpError)}/promo-codes/${core.url.encodePathParam(promoCodeId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
