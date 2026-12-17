@@ -82,8 +82,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@mailchimp-dev/mailchimp-marketing",
-            "X-Fern-SDK-Version": "1.0.4",
-            "User-Agent": "@mailchimp-dev/mailchimp-marketing/1.0.4",
+            "X-Fern-SDK-Version": "1.0.5",
+            "User-Agent": "@mailchimp-dev/mailchimp-marketing/1.0.5",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },
