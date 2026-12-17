@@ -1,11 +1,12 @@
 {
-    "name": "@mailchimp/mailchimp-marketing",
-    "version": "0.0.116",
+    "name": "@mailchimp-dev/mailchimp-marketing",
+    "version": "1.0.6",
     "private": false,
     "repository": {
         "type": "git",
         "url": "git+https://github.com/mailchimp/mailchimp-marketing-typescript-sdk.git"
     },
+    "license": "Apache-2.0",
     "type": "commonjs",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.mjs",
@@ -21,6 +22,17 @@
                 "default": "./dist/cjs/index.js"
             },
             "default": "./dist/cjs/index.js"
+        },
+        "./serialization": {
+            "import": {
+                "types": "./dist/esm/serialization/index.d.mts",
+                "default": "./dist/esm/serialization/index.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/serialization/index.d.ts",
+                "default": "./dist/cjs/serialization/index.js"
+            },
+            "default": "./dist/cjs/serialization/index.js"
         },
         "./root": {
             "import": {
@@ -54,6 +66,28 @@
                 "default": "./dist/cjs/api/resources/activityFeed/exports.js"
             },
             "default": "./dist/cjs/api/resources/activityFeed/exports.js"
+        },
+        "./audiences": {
+            "import": {
+                "types": "./dist/esm/api/resources/audiences/exports.d.mts",
+                "default": "./dist/esm/api/resources/audiences/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/audiences/exports.d.ts",
+                "default": "./dist/cjs/api/resources/audiences/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/audiences/exports.js"
+        },
+        "./segments": {
+            "import": {
+                "types": "./dist/esm/api/resources/segments/exports.d.mts",
+                "default": "./dist/esm/api/resources/segments/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/segments/exports.d.ts",
+                "default": "./dist/cjs/api/resources/segments/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/segments/exports.js"
         },
         "./authorizedApps": {
             "import": {
@@ -322,6 +356,7 @@
         "./package.json": "./package.json"
     },
     "files": [
+        "NOTICE",
         "dist",
         "reference.md",
         "README.md",

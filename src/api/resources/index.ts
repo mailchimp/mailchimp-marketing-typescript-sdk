@@ -1,9 +1,28 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 export * from "./accountExports/client/requests/index.js";
 export * as accountExports from "./accountExports/index.js";
 export * from "./accountExports/types/index.js";
 export * from "./activityFeed/client/requests/index.js";
 export * as activityFeed from "./activityFeed/index.js";
 export * from "./activityFeed/types/index.js";
+export * from "./audiences/client/requests/index.js";
+export * as audiences from "./audiences/index.js";
+export * from "./audiences/types/index.js";
 export * from "./authorizedApps/client/requests/index.js";
 export * as authorizedApps from "./authorizedApps/index.js";
 export * from "./authorizedApps/types/index.js";
@@ -62,6 +81,9 @@ export * from "./searchCampaigns/types/index.js";
 export * from "./searchMembers/client/requests/index.js";
 export * as searchMembers from "./searchMembers/index.js";
 export * from "./searchMembers/types/index.js";
+export * from "./segments/client/requests/index.js";
+export * as segments from "./segments/index.js";
+export * from "./segments/types/index.js";
 export * from "./smsCampaigns/client/requests/index.js";
 export * as smsCampaigns from "./smsCampaigns/index.js";
 export * from "./smsCampaigns/types/index.js";

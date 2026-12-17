@@ -1,0 +1,58 @@
+# DO NOT EDIT MANUALLY - Managed by Fern Replay
+version: "1.0"
+generations:
+  - commit_sha: 353aaf8e409d4b074d6bea925c341e189e1d0bd3
+    tree_hash: e812cc7477405ce4650a1834b58ea76735df0e29
+    timestamp: 2026-09-10T18:08:34.096Z
+    cli_version: unknown
+    generator_versions: {}
+  - commit_sha: 189c690c593bf65e1edf05e358d6c2793dee41ca
+    tree_hash: f9d6113a92aaba3a35049fbcac1d334cbf846564
+    timestamp: 2026-09-10T18:08:34.359Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.88.3
+  - commit_sha: eb55ffa78fdd596fd914ab3cfeb06b7bf3178aa1
+    tree_hash: 1afe780d7721f539eed4b1b5c47199859ae5b317
+    timestamp: 2026-09-14T15:43:26.104Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.88.3
+  - commit_sha: d13f14b320d5cf0208d6f64f763122880ca58381
+    tree_hash: 6e9ba5eccb656ee17a08f35988f2bcf9c7bcfe44
+    timestamp: 2026-09-18T18:16:01.778Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.94.2
+  - commit_sha: c46db84b786f085285f91f8576d82628f62ece65
+    tree_hash: 38b95eca1686c68d2fd16f0d146d88728c273cf7
+    timestamp: 2026-12-17T14:50:12.356Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.110.0
+  - commit_sha: 25a174a6f183e07f15b2ea0172f27b41d3e85492
+    tree_hash: cb7e0fa6c0e6590584ffff157ae201598a07ed82
+    timestamp: 2026-12-17T20:37:08.095Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.110.0
+current_generation: 25a174a6f183e07f15b2ea0172f27b41d3e85492
+patches: []
+dismissals:
+  - patch_id: patch-2440b0c1
+    original_commit: 2440b0c11b46504795a7dc314d99e3ce4bbf96ca
+    original_message: Release 1.0.3
+    content_hashes:
+      - sha256:7eaeb2204ef0e043eab88173495d2f019711d542e3b8d05d032995dc32600fa0
+    dismissed_at: 2026-12-17T15:39:42.677Z
+    via: forget
+  - patch_id: patch-a7f78251
+    original_commit: a7f78251cd1e8ee8c97c20491299274d802ccfef
+    original_message: Release 1.0.03
+    content_hashes:
+      - sha256:5b39da609a0b4e7b6fa9bd964c7fb02d6e7ea777757e2e9304d6d30fe5ba2cd5
+    dismissed_at: 2026-12-17T20:39:50.209Z
+    via: forget
+forgotten_hashes:
+  - sha256:7eaeb2204ef0e043eab88173495d2f019711d542e3b8d05d032995dc32600fa0
+  - sha256:5b39da609a0b4e7b6fa9bd964c7fb02d6e7ea777757e2e9304d6d30fe5ba2cd5

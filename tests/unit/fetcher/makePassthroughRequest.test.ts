@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import type { Mock } from "vitest";
 import { makePassthroughRequest } from "../../../src/core/fetcher/makePassthroughRequest";
 
@@ -341,6 +357,44 @@ describe("makePassthroughRequest", () => {
             expect(mockFetch).toHaveBeenCalledTimes(2);
 
             vi.restoreAllMocks();
+        });
+
+        it("should reject with an Error named TimeoutError when the request times out", async () => {
+            mockFetch.mockImplementation(
+                (_url: string, init: RequestInit) =>
+                    new Promise((_resolve, reject) => {
+                        init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+                    }),
+            );
+
+            const error = await makePassthroughRequest("https://api.example.com", undefined, {
+                timeoutInSeconds: 0.01,
+                maxRetries: 0,
+                fetch: mockFetch,
+            }).catch((e: unknown) => e);
+
+            expect(error).toBeInstanceOf(Error);
+            expect((error as Error).name).toBe("TimeoutError");
+        });
+
+        it("should keep the caller's abort reason when the caller aborts", async () => {
+            mockFetch.mockImplementation(
+                (_url: string, init: RequestInit) =>
+                    new Promise((_resolve, reject) => {
+                        init.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+                    }),
+            );
+            const controller = new AbortController();
+
+            const promise = makePassthroughRequest(
+                "https://api.example.com",
+                undefined,
+                { timeoutInSeconds: 10, maxRetries: 0, fetch: mockFetch },
+                { abortSignal: controller.signal },
+            ).catch((e: unknown) => e);
+            controller.abort("cancelled");
+
+            expect(await promise).toBe("cancelled");
         });
     });
 

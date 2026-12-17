@@ -1,0 +1,37 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
+//  This file was auto-generated from our API Definition.
+
+/** A string that identifies the element selector. */
+export const CreateSignupFormListsRequestStylesItemSelector = {
+    PageBackground: "page_background",
+    PageHeader: "page_header",
+    PageOuterWrapper: "page_outer_wrapper",
+    BodyBackground: "body_background",
+    BodyLinkStyle: "body_link_style",
+    FormsButtons: "forms_buttons",
+    FormsButtonsHovered: "forms_buttons_hovered",
+    FormsFieldLabel: "forms_field_label",
+    FormsFieldText: "forms_field_text",
+    FormsRequired: "forms_required",
+    FormsRequiredLegend: "forms_required_legend",
+    FormsHelpText: "forms_help_text",
+    FormsErrors: "forms_errors",
+    MonkeyRewardsBadge: "monkey_rewards_badge",
+} as const;
+export type CreateSignupFormListsRequestStylesItemSelector =
+    (typeof CreateSignupFormListsRequestStylesItemSelector)[keyof typeof CreateSignupFormListsRequestStylesItemSelector];
