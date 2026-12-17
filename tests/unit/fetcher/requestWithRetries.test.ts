@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import type { Mock, MockInstance } from "vitest";
 import { requestWithRetries } from "../../../src/core/fetcher/requestWithRetries";
 
@@ -278,5 +294,46 @@ describe("requestWithRetries", () => {
 
         expect(setTimeoutSpy).toHaveBeenCalledWith(expect.any(Function), 60000);
         expect(response.status).toBe(200);
+    });
+
+    it("should stop waiting and not retry when aborted during the backoff", async () => {
+        vi.restoreAllMocks();
+        const controller = new AbortController();
+        mockFetch.mockImplementation(async () => new Response("", { status: 429, headers: { "Retry-After": "1" } }));
+
+        const responsePromise = requestWithRetries(() => mockFetch(), 2, controller.signal);
+        const assertion = expect(responsePromise).rejects.toBe("cancelled");
+        await vi.advanceTimersByTimeAsync(30);
+        controller.abort("cancelled");
+        await assertion;
+
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+        expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("should not wait when the signal is already aborted", async () => {
+        vi.restoreAllMocks();
+        const controller = new AbortController();
+        controller.abort("cancelled");
+        mockFetch.mockImplementation(async () => new Response("", { status: 503 }));
+
+        await expect(requestWithRetries(() => mockFetch(), 2, controller.signal)).rejects.toBe("cancelled");
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+        expect(vi.getTimerCount()).toBe(0);
+    });
+
+    it("should still retry normally when a signal is passed but never aborted", async () => {
+        vi.restoreAllMocks();
+        const controller = new AbortController();
+        mockFetch
+            .mockImplementationOnce(async () => new Response("", { status: 503 }))
+            .mockImplementationOnce(async () => new Response("", { status: 200 }));
+
+        const responsePromise = requestWithRetries(() => mockFetch(), 2, controller.signal);
+        await vi.runAllTimersAsync();
+        const response = await responsePromise;
+
+        expect(response.status).toBe(200);
+        expect(mockFetch).toHaveBeenCalledTimes(2);
     });
 });

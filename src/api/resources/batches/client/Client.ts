@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -9,7 +25,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as serializers from "../../../../serialization/index.js";
-import type * as Mailchimp from "../../../index.js";
+import * as Mailchimp from "../../../index.js";
 
 export declare namespace BatchesClient {
     export type Options = BaseClientOptions;
@@ -112,8 +128,15 @@ export class BatchesClient {
             hasNextPage: (response) => (response?.batches ?? []).length > 0,
             getItems: (response) => response?.batches ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -124,6 +147,7 @@ export class BatchesClient {
      * @param {Mailchimp.CreateBatchesRequest} request
      * @param {BatchesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Mailchimp.ContentTooLargeError}
      * @throws {@link errors.MailchimpError}
      * @throws {@link errors.MailchimpTimeoutError}
      *
@@ -191,11 +215,25 @@ export class BatchesClient {
         }
 
         if (_response.error.reason === "status-code") {
-            throw new errors.MailchimpError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
+            switch (_response.error.statusCode) {
+                case 413:
+                    throw new Mailchimp.ContentTooLargeError(
+                        serializers.ContentTooLargeErrorBody.parseOrThrow(_response.error.body, {
+                            unrecognizedObjectKeys: "passthrough",
+                            allowUnrecognizedUnionMembers: true,
+                            allowUnrecognizedEnumValues: true,
+                            skipValidation: true,
+                            breadcrumbsPrefix: ["response"],
+                        }),
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.MailchimpError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/3.0/batches");
@@ -242,7 +280,7 @@ export class BatchesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/batches/${core.url.encodePathParam(batchId)}`,
+                `3.0/batches/${core.url.encodePathParam(batchId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -320,7 +358,7 @@ export class BatchesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/batches/${core.url.encodePathParam(batchId)}`,
+                `3.0/batches/${core.url.encodePathParam(batchId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,

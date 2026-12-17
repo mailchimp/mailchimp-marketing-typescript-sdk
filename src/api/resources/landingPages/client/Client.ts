@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -246,7 +262,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -324,7 +340,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -392,7 +408,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -478,7 +494,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}/actions/publish`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}/actions/publish`,
             ),
             method: "POST",
             headers: _headers,
@@ -546,7 +562,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}/actions/unpublish`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}/actions/unpublish`,
             ),
             method: "POST",
             headers: _headers,
@@ -618,7 +634,7 @@ export class LandingPagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/landing-pages/${core.url.encodePathParam(pageId)}/content`,
+                `3.0/landing-pages/${core.url.encodePathParam(pageId, errors.MailchimpError)}/content`,
             ),
             method: "GET",
             headers: _headers,

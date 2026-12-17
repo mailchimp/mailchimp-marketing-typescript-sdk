@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -120,8 +136,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.reports ?? []).length > 0,
             getItems: (response) => response?.reports ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -167,7 +190,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -249,7 +272,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/abuse-reports`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/abuse-reports`,
             ),
             method: "GET",
             headers: _headers,
@@ -337,7 +360,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/abuse-reports/${core.url.encodePathParam(reportId)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/abuse-reports/${core.url.encodePathParam(reportId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -424,7 +447,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/advice`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/advice`,
             ),
             method: "GET",
             headers: _headers,
@@ -525,7 +548,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/click-details`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/click-details`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -577,8 +600,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.urlsClicked ?? []).length > 0,
             getItems: (response) => response?.urlsClicked ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -626,7 +656,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/click-details/${core.url.encodePathParam(linkId)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/click-details/${core.url.encodePathParam(linkId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -713,7 +743,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/click-details/${core.url.encodePathParam(linkId)}/members`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/click-details/${core.url.encodePathParam(linkId, errors.MailchimpError)}/members`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -765,8 +795,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.members ?? []).length > 0,
             getItems: (response) => response?.members ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -814,7 +851,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/click-details/${core.url.encodePathParam(linkId)}/members/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/click-details/${core.url.encodePathParam(linkId, errors.MailchimpError)}/members/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -901,7 +938,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/domain-performance`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/domain-performance`,
             ),
             method: "GET",
             headers: _headers,
@@ -999,7 +1036,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/ecommerce-product-activity`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/ecommerce-product-activity`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1054,8 +1091,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.products ?? []).length > 0,
             getItems: (response) => response?.products ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1101,7 +1145,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/eepurl`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/eepurl`,
             ),
             method: "GET",
             headers: _headers,
@@ -1189,7 +1233,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/email-activity`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/email-activity`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1241,8 +1285,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.emails ?? []).length > 0,
             getItems: (response) => response?.emails ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1291,7 +1342,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/email-activity/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/email-activity/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1377,7 +1428,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/locations`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/locations`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1432,8 +1483,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.locations ?? []).length > 0,
             getItems: (response) => response?.locations ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1496,7 +1554,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/open-details`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/open-details`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1548,8 +1606,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.members ?? []).length > 0,
             getItems: (response) => response?.members ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1597,7 +1662,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/open-details/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/open-details/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1683,7 +1748,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/sent-to`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/sent-to`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -1735,8 +1800,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.sentTo ?? []).length > 0,
             getItems: (response) => response?.sentTo ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -1783,7 +1855,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/sent-to/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/sent-to/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1870,7 +1942,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/sub-reports`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/sub-reports`,
             ),
             method: "GET",
             headers: _headers,
@@ -1956,7 +2028,7 @@ export class ReportsClient {
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
                             environments.MailchimpEnvironment.Default,
-                        `3.0/reports/${core.url.encodePathParam(campaignId)}/unsubscribed`,
+                        `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/unsubscribed`,
                     ),
                     method: "GET",
                     headers: _headers,
@@ -2008,8 +2080,15 @@ export class ReportsClient {
             hasNextPage: (response) => (response?.unsubscribes ?? []).length > 0,
             getItems: (response) => response?.unsubscribes ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -2056,7 +2135,7 @@ export class ReportsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/reports/${core.url.encodePathParam(campaignId)}/unsubscribed/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/reports/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/unsubscribed/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,

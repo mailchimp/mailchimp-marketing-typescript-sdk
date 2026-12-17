@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type * as Mailchimp from "../index.js";
@@ -12,6 +28,8 @@ export interface ListMembers {
     consentsToOneToOneMessaging?: boolean;
     /** As Mailchimp evolves beyond email, you may eventually have contacts without email addresses. While the `id` is the MD5 hash of their email address, this `contact_id` is agnostic of contact’s inclusion of an email address. */
     contactId?: string;
+    /** The date and time the contact was added to the audience, in ISO 8601 format. This value does not change when the opt-in or signup timestamp is updated. */
+    dateAdded?: Date;
     /** Email address for a subscriber. */
     emailAddress?: string;
     /** The list member's email client. */

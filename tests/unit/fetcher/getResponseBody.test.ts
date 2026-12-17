@@ -1,4 +1,20 @@
-import { getResponseBody } from "../../../src/core/fetcher/getResponseBody";
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
+import { getResponseBody, isResponseBodyError } from "../../../src/core/fetcher/getResponseBody";
 
 import { RUNTIME } from "../../../src/core/runtime";
 
@@ -119,5 +135,17 @@ describe("Test getResponseBody", () => {
         expect(result.__fern_response_ref).toBe(mockResponse);
         const descriptor = Object.getOwnPropertyDescriptor(result, "__fern_response_ref");
         expect(descriptor?.enumerable).toBe(false);
+    });
+
+    it("should mark malformed JSON as a response body error", async () => {
+        const result = await getResponseBody(new Response("invalid json"));
+        expect(isResponseBodyError(result)).toBe(true);
+    });
+
+    it("should not treat a JSON body shaped like a failure record as a response body error", async () => {
+        const lookalike = { ok: false, error: { reason: "non-json", statusCode: 200, rawBody: "x" } };
+        const result = await getResponseBody(new Response(JSON.stringify(lookalike)));
+        expect(result).toEqual(lookalike);
+        expect(isResponseBodyError(result)).toBe(false);
     });
 });

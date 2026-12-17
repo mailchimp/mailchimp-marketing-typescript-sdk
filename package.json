@@ -1,11 +1,12 @@
 {
-    "name": "@mailchimp/mailchimp-marketing",
-    "version": "1.0.3",
+    "name": "@mailchimp-dev/mailchimp-marketing",
+    "version": "1.0.4",
     "private": false,
     "repository": {
         "type": "git",
         "url": "git+https://github.com/mailchimp/mailchimp-marketing-typescript-sdk.git"
     },
+    "license": "Apache-2.0",
     "type": "commonjs",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.mjs",
@@ -76,6 +77,17 @@
                 "default": "./dist/cjs/api/resources/audiences/exports.js"
             },
             "default": "./dist/cjs/api/resources/audiences/exports.js"
+        },
+        "./segments": {
+            "import": {
+                "types": "./dist/esm/api/resources/segments/exports.d.mts",
+                "default": "./dist/esm/api/resources/segments/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/segments/exports.d.ts",
+                "default": "./dist/cjs/api/resources/segments/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/segments/exports.js"
         },
         "./authorizedApps": {
             "import": {
@@ -384,6 +396,5 @@
     "engines": {
         "node": ">=18.0.0"
     },
-    "sideEffects": false,
-    "license": "Apache-2.0"
+    "sideEffects": false
 }

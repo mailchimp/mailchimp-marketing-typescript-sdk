@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import { setObjectProperty } from "../../../src/core/utils/setObjectProperty";
 
 interface TestCase {
@@ -72,5 +88,41 @@ describe("Test setObjectProperty", () => {
     test.each(testCases)("$description", ({ giveObject, givePath, giveValue, wantObject }) => {
         const result = setObjectProperty(giveObject, givePath, giveValue);
         expect(result).toEqual(wantObject);
+    });
+});
+
+describe("setObjectProperty does not modify its input", () => {
+    test("top-level property", () => {
+        const original = { cursor: "a", limit: 10 };
+        const result = setObjectProperty(original, "cursor", "b");
+        expect(result).toEqual({ cursor: "b", limit: 10 });
+        expect(original).toEqual({ cursor: "a", limit: 10 });
+    });
+
+    test("nested property", () => {
+        const options = { offset: 0, count: 2 };
+        const original = { id: "x", options };
+        const result = setObjectProperty(original, "options.offset", 2);
+        expect(result).toEqual({ id: "x", options: { offset: 2, count: 2 } });
+        expect(original).toEqual({ id: "x", options: { offset: 0, count: 2 } });
+        expect(original.options).toBe(options);
+        expect(result.options).not.toBe(options);
+    });
+
+    test("missing nested object", () => {
+        const original: { id: string; options?: { offset?: number } } = { id: "x" };
+        const result = setObjectProperty(original, "options.offset", 2);
+        expect(result).toEqual({ id: "x", options: { offset: 2 } });
+        expect(original).toEqual({ id: "x" });
+    });
+
+    test("array along the path stays an array", () => {
+        const items = [{ name: "a" }];
+        const original = { items };
+        const result = setObjectProperty(original, "items.0", { name: "b" });
+        expect(Array.isArray(result.items)).toBe(true);
+        expect(result.items).toEqual([{ name: "b" }]);
+        expect(original.items).toBe(items);
+        expect(items).toEqual([{ name: "a" }]);
     });
 });

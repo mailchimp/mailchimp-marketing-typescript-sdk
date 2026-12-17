@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import { MailchimpClient } from "../../src/Client";
@@ -409,6 +425,7 @@ describe("ListsClient", () => {
                 {
                     _links: [{}],
                     contact_id: "contact_id",
+                    date_added: "2024-01-15T09:30:00Z",
                     email_address: "email_address",
                     email_client: "email_client",
                     email_type: "email_type",
@@ -436,6 +453,7 @@ describe("ListsClient", () => {
                 {
                     _links: [{}],
                     contact_id: "contact_id",
+                    date_added: "2024-01-15T09:30:00Z",
                     email_address: "email_address",
                     email_client: "email_client",
                     email_type: "email_type",
@@ -496,6 +514,7 @@ describe("ListsClient", () => {
                 {
                     links: [{}],
                     contactId: "contact_id",
+                    dateAdded: new Date("2024-01-15T09:30:00.000Z"),
                     emailAddress: "email_address",
                     emailClient: "email_client",
                     emailType: "email_type",
@@ -527,6 +546,7 @@ describe("ListsClient", () => {
                 {
                     links: [{}],
                     contactId: "contact_id",
+                    dateAdded: new Date("2024-01-15T09:30:00.000Z"),
                     emailAddress: "email_address",
                     emailClient: "email_client",
                     emailType: "email_type",
@@ -1572,6 +1592,7 @@ describe("ListsClient", () => {
                     _links: [{}],
                     consents_to_one_to_one_messaging: true,
                     contact_id: "contact_id",
+                    date_added: "2024-01-15T09:30:00Z",
                     email_address: "email_address",
                     email_client: "email_client",
                     email_type: { key: "value" },
@@ -1628,6 +1649,7 @@ describe("ListsClient", () => {
                     links: [{}],
                     consentsToOneToOneMessaging: true,
                     contactId: "contact_id",
+                    dateAdded: new Date("2024-01-15T09:30:00.000Z"),
                     emailAddress: "email_address",
                     emailClient: "email_client",
                     emailType: {
@@ -1692,6 +1714,7 @@ describe("ListsClient", () => {
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             consents_to_one_to_one_messaging: true,
             contact_id: "contact_id",
+            date_added: "2024-01-15T09:30:00Z",
             email_address: "email_address",
             email_client: "email_client",
             email_type: { key: "value" },
@@ -1765,6 +1788,7 @@ describe("ListsClient", () => {
             ],
             consentsToOneToOneMessaging: true,
             contactId: "contact_id",
+            dateAdded: new Date("2024-01-15T09:30:00.000Z"),
             emailAddress: "email_address",
             emailClient: "email_client",
             emailType: {
@@ -1850,6 +1874,7 @@ describe("ListsClient", () => {
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             consents_to_one_to_one_messaging: true,
             contact_id: "contact_id",
+            date_added: "2024-01-15T09:30:00Z",
             email_address: "email_address",
             email_client: "email_client",
             email_type: { key: "value" },
@@ -1921,6 +1946,7 @@ describe("ListsClient", () => {
             ],
             consentsToOneToOneMessaging: true,
             contactId: "contact_id",
+            dateAdded: new Date("2024-01-15T09:30:00.000Z"),
             emailAddress: "email_address",
             emailClient: "email_client",
             emailType: {
@@ -2006,6 +2032,7 @@ describe("ListsClient", () => {
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             consents_to_one_to_one_messaging: true,
             contact_id: "contact_id",
+            date_added: "2024-01-15T09:30:00Z",
             email_address: "email_address",
             email_client: "email_client",
             email_type: { key: "value" },
@@ -2079,6 +2106,7 @@ describe("ListsClient", () => {
             ],
             consentsToOneToOneMessaging: true,
             contactId: "contact_id",
+            dateAdded: new Date("2024-01-15T09:30:00.000Z"),
             emailAddress: "email_address",
             emailClient: "email_client",
             emailType: {
@@ -2182,6 +2210,7 @@ describe("ListsClient", () => {
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             consents_to_one_to_one_messaging: true,
             contact_id: "contact_id",
+            date_added: "2024-01-15T09:30:00Z",
             email_address: "email_address",
             email_client: "email_client",
             email_type: { key: "value" },
@@ -2254,6 +2283,7 @@ describe("ListsClient", () => {
             ],
             consentsToOneToOneMessaging: true,
             contactId: "contact_id",
+            dateAdded: new Date("2024-01-15T09:30:00.000Z"),
             emailAddress: "email_address",
             emailClient: "email_client",
             emailType: {
@@ -2652,7 +2682,7 @@ describe("ListsClient", () => {
     test("create-member-note", async () => {
         const server = mockServerPool.createServer();
         const client = new MailchimpClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {};
+        const rawRequestBody = { note: "note" };
         const rawResponseBody = {
             _links: [{ href: "href", method: "GET", rel: "rel", schema: "schema", targetSchema: "targetSchema" }],
             contact_id: "contact_id",
@@ -2677,6 +2707,7 @@ describe("ListsClient", () => {
         const response = await client.lists.createMemberNote({
             listId: "list_id",
             subscriberHash: "subscriber_hash",
+            note: "note",
         });
         expect(response).toEqual({
             links: [
@@ -3404,6 +3435,7 @@ describe("ListsClient", () => {
                 {
                     _links: [{}],
                     contact_id: "contact_id",
+                    date_added: "2024-01-15T09:30:00Z",
                     email_address: "email_address",
                     email_client: "email_client",
                     email_type: "email_type",
@@ -3429,6 +3461,7 @@ describe("ListsClient", () => {
                 {
                     _links: [{}],
                     contact_id: "contact_id",
+                    date_added: "2024-01-15T09:30:00Z",
                     email_address: "email_address",
                     email_client: "email_client",
                     email_type: "email_type",
@@ -3488,6 +3521,7 @@ describe("ListsClient", () => {
                 {
                     links: [{}],
                     contactId: "contact_id",
+                    dateAdded: new Date("2024-01-15T09:30:00.000Z"),
                     emailAddress: "email_address",
                     emailClient: "email_client",
                     emailType: "email_type",
@@ -3517,6 +3551,7 @@ describe("ListsClient", () => {
                 {
                     links: [{}],
                     contactId: "contact_id",
+                    dateAdded: new Date("2024-01-15T09:30:00.000Z"),
                     emailAddress: "email_address",
                     emailClient: "email_client",
                     emailType: "email_type",

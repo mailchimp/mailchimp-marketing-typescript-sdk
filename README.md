@@ -1,6 +1,6 @@
 # Mailchimp TypeScript Library
 
-[![npm shield](https://img.shields.io/npm/v/@mailchimp/mailchimp-marketing)](https://www.npmjs.com/package/@mailchimp/mailchimp-marketing)
+[![npm shield](https://img.shields.io/npm/v/@mailchimp-dev/mailchimp-marketing)](https://www.npmjs.com/package/@mailchimp-dev/mailchimp-marketing)
 
 The Mailchimp TypeScript library provides convenient access to the Mailchimp APIs from TypeScript.
 
@@ -30,7 +30,7 @@ The Mailchimp TypeScript library provides convenient access to the Mailchimp API
 ## Installation
 
 ```sh
-npm i -s @mailchimp/mailchimp-marketing
+npm i -s @mailchimp-dev/mailchimp-marketing
 ```
 
 ## Reference
@@ -42,7 +42,7 @@ A full reference for this library is available [here](https://github.com/mailchi
 Instantiate and use the client with the following:
 
 ```typescript
-import { MailchimpClient } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({ token: "YOUR_TOKEN" });
 await client.accountExports.create({
@@ -55,7 +55,7 @@ await client.accountExports.create({
 This SDK allows you to configure different environments for API requests.
 
 ```typescript
-import { MailchimpClient, MailchimpEnvironment } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient, MailchimpEnvironment } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({
     environment: MailchimpEnvironment.Default,
@@ -68,7 +68,7 @@ The SDK exports all request and response types as TypeScript interfaces. Simply 
 following namespace:
 
 ```typescript
-import { Mailchimp } from "@mailchimp/mailchimp-marketing";
+import { Mailchimp } from "@mailchimp-dev/mailchimp-marketing";
 
 const request: Mailchimp.ListRootRequest = {
     ...
@@ -81,7 +81,7 @@ When the API returns a non-success status code (4xx or 5xx response), a subclass
 will be thrown.
 
 ```typescript
-import { MailchimpError } from "@mailchimp/mailchimp-marketing";
+import { MailchimpError } from "@mailchimp-dev/mailchimp-marketing";
 
 try {
     await client.accountExports.create(...);
@@ -100,7 +100,7 @@ try {
 List endpoints are paginated. The SDK provides an iterator so that you can simply loop over the items:
 
 ```typescript
-import { MailchimpClient } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({ token: "YOUR_TOKEN" });
 const pageableResponse = await client.accountExports.list();
@@ -125,7 +125,7 @@ const response = page.response;
 This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
 
 ```typescript
-import { RootClient } from '@mailchimp/mailchimp-marketing/root';
+import { RootClient } from '@mailchimp-dev/mailchimp-marketing/root';
 
 const client = new RootClient({...});
 ```
@@ -135,7 +135,7 @@ const client = new RootClient({...});
 If you would like to send additional headers as part of the request, use the `headers` request option.
 
 ```typescript
-import { MailchimpClient } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({
     ...
@@ -169,19 +169,12 @@ The SDK is instrumented with automatic retries with exponential backoff. A reque
 as the request is deemed retryable and the number of retry attempts has not grown larger than the configured
 retry limit (default: 2).
 
-Which status codes are retried depends on the `retryStatusCodes` generator configuration:
+A request is deemed retryable when any of the following HTTP status codes is returned:
 
-**`legacy`** (current default): retries on
 - [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
 - [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
 - [5XX](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#server_error_responses) (All server errors, including 500)
 
-**`recommended`**: retries on
-- [408](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/408) (Timeout)
-- [429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429) (Too Many Requests)
-- [502](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/502) (Bad Gateway)
-- [503](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503) (Service Unavailable)
-- [504](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/504) (Gateway Timeout)
 
 Use the `maxRetries` request option to configure this behavior.
 
@@ -222,7 +215,7 @@ The `.withRawResponse()` method returns a promise that results to an object with
 const { data, rawResponse } = await client.accountExports.create(...).withRawResponse();
 
 console.log(data);
-console.log(rawResponse.headers['X-My-Header']);
+console.log(rawResponse.headers.get('X-My-Header'));
 ```
 
 ### Logging
@@ -230,7 +223,7 @@ console.log(rawResponse.headers['X-My-Header']);
 The SDK supports logging. You can configure the logger by passing in a `logging` object to the client options.
 
 ```typescript
-import { MailchimpClient, logging } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient, logging } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({
     ...
@@ -259,6 +252,7 @@ To provide a custom logger, you can pass in an object that implements the `loggi
 
 Here's an example using the popular `winston` logging library.
 ```ts
+import { logging } from "@mailchimp-dev/mailchimp-marketing";
 import winston from 'winston';
 
 const winstonLogger = winston.createLogger({...});
@@ -274,6 +268,7 @@ const logger: logging.ILogger = {
 Here's an example using the popular `pino` logging library.
 
 ```ts
+import { logging } from "@mailchimp-dev/mailchimp-marketing";
 import pino from 'pino';
 
 const pinoLogger = pino({...});
@@ -314,7 +309,7 @@ The SDK provides a way for you to customize the underlying HTTP client / Fetch f
 unsupported environment, this provides a way for you to break glass and ensure the SDK works.
 
 ```typescript
-import { MailchimpClient } from "@mailchimp/mailchimp-marketing";
+import { MailchimpClient } from "@mailchimp-dev/mailchimp-marketing";
 
 const client = new MailchimpClient({
     ...
@@ -335,6 +330,7 @@ The SDK works in the following runtimes:
 - Deno v1.25+
 - Bun 1.0+
 - React Native
+
 
 
 ## Contributing

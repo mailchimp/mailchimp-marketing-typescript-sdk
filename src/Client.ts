@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import { AccountExportsClient } from "./api/resources/accountExports/client/Client.js";
@@ -23,6 +39,7 @@ import { ReportsClient } from "./api/resources/reports/client/Client.js";
 import { RootClient } from "./api/resources/root/client/Client.js";
 import { SearchCampaignsClient } from "./api/resources/searchCampaigns/client/Client.js";
 import { SearchMembersClient } from "./api/resources/searchMembers/client/Client.js";
+import { SegmentsClient } from "./api/resources/segments/client/Client.js";
 import { SmsCampaignsClient } from "./api/resources/smsCampaigns/client/Client.js";
 import { SurveysClient } from "./api/resources/surveys/client/Client.js";
 import { TemplateFoldersClient } from "./api/resources/templateFolders/client/Client.js";
@@ -44,6 +61,7 @@ export class MailchimpClient {
     protected _accountExports: AccountExportsClient | undefined;
     protected _activityFeed: ActivityFeedClient | undefined;
     protected _audiences: AudiencesClient | undefined;
+    protected _segments: SegmentsClient | undefined;
     protected _authorizedApps: AuthorizedAppsClient | undefined;
     protected _automations: AutomationsClient | undefined;
     protected _batchWebhooks: BatchWebhooksClient | undefined;
@@ -87,6 +105,10 @@ export class MailchimpClient {
 
     public get audiences(): AudiencesClient {
         return (this._audiences ??= new AudiencesClient(this._options));
+    }
+
+    public get segments(): SegmentsClient {
+        return (this._segments ??= new SegmentsClient(this._options));
     }
 
     public get authorizedApps(): AuthorizedAppsClient {

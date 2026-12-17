@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -167,8 +183,15 @@ export class CampaignsClient {
             hasNextPage: (response) => (response?.campaigns ?? []).length > 0,
             getItems: (response) => response?.campaigns ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -297,7 +320,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -375,7 +398,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -443,7 +466,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -529,7 +552,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/cancel-send`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/cancel-send`,
             ),
             method: "POST",
             headers: _headers,
@@ -597,7 +620,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/create-resend`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/create-resend`,
             ),
             method: "POST",
             headers: _headers,
@@ -683,7 +706,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/pause`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/pause`,
             ),
             method: "POST",
             headers: _headers,
@@ -751,7 +774,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/replicate`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/replicate`,
             ),
             method: "POST",
             headers: _headers,
@@ -828,7 +851,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/resume`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/resume`,
             ),
             method: "POST",
             headers: _headers,
@@ -897,7 +920,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/schedule`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/schedule`,
             ),
             method: "POST",
             headers: _headers,
@@ -974,7 +997,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/send`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/send`,
             ),
             method: "POST",
             headers: _headers,
@@ -1044,7 +1067,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/test`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/test`,
             ),
             method: "POST",
             headers: _headers,
@@ -1121,7 +1144,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/actions/unschedule`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/actions/unschedule`,
             ),
             method: "POST",
             headers: _headers,
@@ -1193,7 +1216,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/content`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/content`,
             ),
             method: "GET",
             headers: _headers,
@@ -1277,7 +1300,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/content`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/content`,
             ),
             method: "PUT",
             headers: _headers,
@@ -1367,7 +1390,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/feedback`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/feedback`,
             ),
             method: "GET",
             headers: _headers,
@@ -1451,7 +1474,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/feedback`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/feedback`,
             ),
             method: "POST",
             headers: _headers,
@@ -1542,7 +1565,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/feedback/${core.url.encodePathParam(feedbackId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/feedback/${core.url.encodePathParam(feedbackId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1626,7 +1649,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/feedback/${core.url.encodePathParam(feedbackId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/feedback/${core.url.encodePathParam(feedbackId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1695,7 +1718,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/feedback/${core.url.encodePathParam(feedbackId)}`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/feedback/${core.url.encodePathParam(feedbackId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -1785,7 +1808,7 @@ export class CampaignsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/campaigns/${core.url.encodePathParam(campaignId)}/send-checklist`,
+                `3.0/campaigns/${core.url.encodePathParam(campaignId, errors.MailchimpError)}/send-checklist`,
             ),
             method: "GET",
             headers: _headers,

@@ -1,3 +1,19 @@
+// Copyright © 2026 Intuit Inc.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+//
+// SPDX-License-Identifier: Apache-2.0
+
 //  This file was auto-generated from our API Definition.
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
@@ -133,8 +149,15 @@ export class AutomationsClient {
             hasNextPage: (response) => (response?.automations ?? []).length > 0,
             getItems: (response) => response?.automations ?? [],
             loadPage: (_response) => {
-                _offset += 1;
-                return list(core.setObjectProperty(request, "offset", _offset));
+                const _nextOffset = _offset + 1;
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
             },
         });
     }
@@ -263,7 +286,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -346,7 +369,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/actions/archive`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/actions/archive`,
             ),
             method: "POST",
             headers: _headers,
@@ -414,7 +437,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/actions/pause-all-emails`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/actions/pause-all-emails`,
             ),
             method: "POST",
             headers: _headers,
@@ -482,7 +505,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/actions/start-all-emails`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/actions/start-all-emails`,
             ),
             method: "POST",
             headers: _headers,
@@ -550,7 +573,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails`,
             ),
             method: "GET",
             headers: _headers,
@@ -628,7 +651,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -706,7 +729,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -775,7 +798,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -862,7 +885,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}/actions/pause`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}/actions/pause`,
             ),
             method: "POST",
             headers: _headers,
@@ -931,7 +954,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}/actions/start`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}/actions/start`,
             ),
             method: "POST",
             headers: _headers,
@@ -1000,7 +1023,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}/queue`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}/queue`,
             ),
             method: "GET",
             headers: _headers,
@@ -1079,7 +1102,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}/queue`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}/queue`,
             ),
             method: "POST",
             headers: _headers,
@@ -1167,7 +1190,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/emails/${core.url.encodePathParam(workflowEmailId)}/queue/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/emails/${core.url.encodePathParam(workflowEmailId, errors.MailchimpError)}/queue/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -1244,7 +1267,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/removed-subscribers`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/removed-subscribers`,
             ),
             method: "GET",
             headers: _headers,
@@ -1322,7 +1345,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/removed-subscribers`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/removed-subscribers`,
             ),
             method: "POST",
             headers: _headers,
@@ -1409,7 +1432,7 @@ export class AutomationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.MailchimpEnvironment.Default,
-                `3.0/automations/${core.url.encodePathParam(workflowId)}/removed-subscribers/${core.url.encodePathParam(subscriberHash)}`,
+                `3.0/automations/${core.url.encodePathParam(workflowId, errors.MailchimpError)}/removed-subscribers/${core.url.encodePathParam(subscriberHash, errors.MailchimpError)}`,
             ),
             method: "GET",
             headers: _headers,
