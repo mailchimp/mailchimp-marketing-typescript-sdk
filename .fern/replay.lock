@@ -36,7 +36,13 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-typescript-sdk: 3.110.0
-current_generation: 25a174a6f183e07f15b2ea0172f27b41d3e85492
+  - commit_sha: 99820db24279383e7b0dac33f3800b990c254780
+    tree_hash: 6760caea000f95e9a27747ddf3779e8f64eff4e8
+    timestamp: 2026-12-17T22:44:52.641Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-typescript-sdk: 3.110.0
+current_generation: 99820db24279383e7b0dac33f3800b990c254780
 patches: []
 dismissals:
   - patch_id: patch-2440b0c1
@@ -53,6 +59,14 @@ dismissals:
       - sha256:5b39da609a0b4e7b6fa9bd964c7fb02d6e7ea777757e2e9304d6d30fe5ba2cd5
     dismissed_at: 2026-12-17T20:39:50.209Z
     via: forget
+  - patch_id: patch-2440b0c1
+    original_commit: 2440b0c11b46504795a7dc314d99e3ce4bbf96ca
+    original_message: Release 1.0.3
+    content_hashes:
+      - sha256:6d4e88dec059d627fe6d6d38c1a6c73492ecf95f069e032478e0d30986e537f8
+    dismissed_at: 2026-12-17T22:46:56.083Z
+    via: forget
 forgotten_hashes:
   - sha256:7eaeb2204ef0e043eab88173495d2f019711d542e3b8d05d032995dc32600fa0
   - sha256:5b39da609a0b4e7b6fa9bd964c7fb02d6e7ea777757e2e9304d6d30fe5ba2cd5
+  - sha256:6d4e88dec059d627fe6d6d38c1a6c73492ecf95f069e032478e0d30986e537f8
