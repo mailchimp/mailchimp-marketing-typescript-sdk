@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Integration tests that install the packed SDK and call the live Mailchimp Marketing API.",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test \"test/**/*.test.mjs\""
   }
 }
