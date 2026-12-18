@@ -101,6 +101,11 @@ describe("Mailchimp Marketing API", () => {
         listId = created.id;
     });
 
+    test("GET /3.0/lists/{list_id}", async () => {
+        const list = await client.lists.get({ listId });
+        assert.equal(list.id, listId);
+    });
+
     test("POST /3.0/lists/{list_id}/members", async () => {
         const member = await client.lists.createMember({
             listId,
